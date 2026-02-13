@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💖 A Surprise for You! 💖</title>
+<style>
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(to bottom right, #ff9a9e, #fad0c4);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    text-align: center;
+  }
+  h1 {
+    font-size: 3em;
+    color: #fff;
+    text-shadow: 2px 2px #ff4d6d;
+  }
+  .heart {
+    font-size: 5em;
+    color: #ff4d6d;
+    animation: pulse 1s infinite;
+    cursor: pointer;
+  }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.3); }
+  }
+  p {
+    font-size: 1.5em;
+    color: #fff;
+    max-width: 500px;
+  }
+  button {
+    margin-top: 20px;
+    padding: 10px 20px;
+    font-size: 1.2em;
+    background-color: #ff4d6d;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: transform 0.2s;
+  }
+  button:hover {
+    transform: scale(1.1);
+  }
+</style>
+</head>
+<body>
+<h1>💖 Surprise! 💖</h1>
+<p id="message">Click the heart to see your Valentine’s Day message!</p>
+<div class="heart" onclick="showMessage()">❤️</div>
+<button onclick="showDayMessage()">Reveal a special Valentine’s day!</button>
+
+<script>
+  const messages = [
+    "Happy Rose Day 🌹! You make my life bloom with love!",
+    "Happy Hug Day 🤗! Sending you the biggest virtual hug!",
+    "Happy Chocolate Day 🍫! Sweet like you!",
+    "Happy Promise Day 🤞! I promise to always make you smile!",
+    "Happy Valentine’s Day 💖! You’re my everything!"
+  ];
+
+  let msgIndex = 0;
+
+  function showMessage() {
+    document.getElementById('message').textContent = messages[msgIndex];
+    msgIndex = (msgIndex + 1) % messages.length;
+  }
+
+  function showDayMessage() {
+    const dayMessage = messages[Math.floor(Math.random() * messages.length)];
+    alert(dayMessage);
+  }
+</script>
+</body>
+</html>
